@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>全ひらがな調子乗り変換</title>
+<style>
+body {
+  font-family: Meiryo, sans-serif;
+  background:#f4f4f4;
+  padding:20px;
+}
+textarea {
+  width:100%;
+  height:90px;
+  font-size:18px;
+}
+button {
+  margin-top:10px;
+  font-size:16px;
+  padding:8px 14px;
+}
+.output {
+  margin-top:15px;
+  background:#fff;
+  padding:12px;
+  font-size:20px;
+  border-radius:6px;
+}
+</style>
+</head>
+<body>
+
+<h2>🔥 全ひらがな強制・調子乗り変換 🔥</h2>
+
+<textarea id="input" placeholder="ホテルにゅーあわじ"></textarea>
+<br>
+<button onclick="convert()">変換</button>
+
+<div class="output" id="output"></div>
+
+<script>
+// カタカナ→ひらがな
+function kataToHira(str){
+  return str.replace(/[\u30a1-\u30f6]/g,
+    c => String.fromCharCode(c.charCodeAt(0)-0x60)
+  );
+}
+
+// 全ひらがな対応テーブル
+const map = {
+"あ":"ぁ","い":"ぃ","う":"ぅ","え":"ぇ","お":"ぉ",
+"か":"くぁ","き":"くぃ","く":"く","け":"くぇ","こ":"くぉ",
+"さ":"すぁ","し":"すぃ","す":"す","せ":"すぇ","そ":"すぉ",
+"た":"つぁ","ち":"つぃ","つ":"つ","て":"つぇ","と":"つぉ",
+"な":"ぬぁ","に":"ぬぃ","ぬ":"ぬ","ね":"ぬぇ","の":"ぬぉ",
+"は":"ふぁ","ひ":"ふぃ","ふ":"ふ","へ":"ふぇ","ほ":"ふぉ",
+"ま":"むぁ","み":"むぃ","む":"む","め":"むぇ","も":"むぉ",
+"や":"ゃ","ゆ":"ゅ","よ":"ょ",
+"ら":"るぁ","り":"るぃ","る":"る","れ":"るぇ","ろ":"るぉ",
+"わ":"ゎ","を":"ぉ","ん":"ん゛",
+"が":"ぐぁ","ぎ":"ぐぃ","ぐ":"ぐ","げ":"ぐぇ","ご":"ぐぉ",
+"ざ":"ずぁ","じ":"ずぃ","ず":"ず","ぜ":"ずぇ","ぞ":"ずぉ",
+"だ":"づぁ","ぢ":"づぃ","づ":"づ","で":"づぇ","ど":"づぉ",
+"ば":"ぶぁ","び":"ぶぃ","ぶ":"ぶ","べ":"ぶぇ","ぼ":"ぶぉ",
+"ぱ":"ぷぁ","ぴ":"ぷぃ","ぷ":"ぷ","ぺ":"ぷぇ","ぽ":"ぷぉ",
+"ぁ":"ぁ","ぃ":"ぃ","ぅ":"ぅ","ぇ":"ぇ","ぉ":"ぉ",
+"ゃ":"ゃ","ゅ":"ゅ","ょ":"ょ","っ":"っ",
+"ー":"ー","、":"、","。":"。"
+};
+
+function convert(){
+  let text = kataToHira(document.getElementById("input").value);
+  let out = "";
+
+  for (const ch of text) {
+    out += map[ch] ?? ch;
+  }
+
+  document.getElementById("output").textContent = out;
+}
+</script>
+
+</body>
+</html>
